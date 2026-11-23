@@ -592,7 +592,7 @@ const SCHEDULE_DATA = {
     { date: "2026-10-10", opp: "Warriors Leeuwarden", home: true, status: "final", res: "W", gf: 4, ga: 1, time: "18:00", venue: "Jaap Edenhal, Amsterdam", highlightVideo: "https://www.youtube.com/watch?v=qjx0Mg0WBBY" },
     { date: "2026-11-01", opp: "Frisian Bears 1 Heerenveen", home: false, status: "final", res: "L", gf: 5, ga: 17, time: "17:30", venue: "Thialf, Heerenveen", highlightVideo: "https://www.youtube.com/watch?v=dnxOdWHuRIQ" },
     { date: "2026-11-07", opp: "Blue Mountain Cougars Hoorn 1", home: true, status: "final", res: "T", gf: 3, ga: 3, time: "20:15", venue: "Jaap Edenhal, Amsterdam", highlightVideo: "https://www.youtube.com/watch?v=hYpfrylwPus" },
-    { date: "2026-11-21", opp: "Amsterdam Tigers 6", home: false, status: "upcoming", time: "20:15", venue: "Jaap Edenhal, Amsterdam" },
+    { date: "2026-11-21", opp: "Amsterdam Tigers 6", home: false, status: "final", res: "W", gf: 6, ga: 3, time: "20:15", venue: "Jaap Edenhal, Amsterdam", highlightVideo: "https://www.youtube.com/watch?v=VmxFfeqsMp0" },
     { date: "2026-12-11", opp: "Blue Mountain Cougars Hoorn 1", home: false, status: "upcoming", time: "21:00", venue: "Optisport de Westfries, Hoorn" },
     { date: "2026-12-20", opp: "Amsterdam Tigers 6", home: true, status: "upcoming", time: "18:45", venue: "Jaap Edenhal, Amsterdam" },
     { date: "2027-01-09", opp: "Warriors Leeuwarden", home: false, status: "upcoming", time: "20:00", venue: "Elfstedenhal, Leeuwarden" },
@@ -5001,6 +5001,91 @@ const GAME_DETAILS = {
         },
       },
     },
+    "2026-11-21": {
+      verified: true,
+      source: "Officieel Wedstrijdformulier IJshockey Nederland, wedstrijdnr 3DN-010",
+      venue: "Jaap Edenhal, Amsterdam",
+      officials: {
+        referees: ["Mark Phillips", "Giovanni Filipi"],
+        scorer: "Maurice Jennekens",
+        timer: "ELA",
+      },
+      gameSummary: {
+        headline: "Mustangs Outburst in Second Period Secures 6-3 Victory Over Tigers 6",
+        body: [
+          "AMSTERDAM — A dominant four-goal explosion in the second period propelled the Amsterdam Mustangs to a 6-3 victory over Amsterdam Tigers 6 in Division 3 play. Despite falling behind early in the opening frame, the Mustangs surged ahead in the second period with 4 unanswered goals. The Mustangs also outshot the Tigers 35 to 29.",
+          "The contest opened with physical play as both teams traded early physical fouls. The Mustangs found themselves in hot water early when Jim Conboy was assessed a double minor midway through the opening frame. Capitalizing on the resulting man-advantage, the Tigers drew first blood at 09:32 into the opening frame when Jon Attwell buried a power-play goal with a tight angle shot along the goal line off of goalie Miles Bishop.",
+          "The second period belonged entirely to the Mustangs as they scored four consecutive goals. The comeback began just 01:45 into the middle frame when Michal Dudzinski beat Regis to level the score at 1-1. Building on that momentum, George Harrington notched his first goal of the night at 09:59 into the period, dangling through and beating the goalie with a backhand through the 5-hole. At 11:20, Sergey Baradyntsev expanded the cushion to 3-1. About a minute later, Jeremie Gould recovered Daniel Watts’ rebound behind the goal line and passed the puck into a chaotic crease to find Harrington waiting to tap it into the goal. This gave the Mustangs a commanding 4-1 lead entering the final period.",
+          "Refusing to go down quietly, the Tigers mounted an energetic response early in the third period, led by forward Mark Gasseling. At 01:16 into the final frame, Gasseling brought the Tigers within two goals. Less than two minutes later, Gasseling struck again unassisted, cutting the Mustangs' advantage to 4-3 and putting pressure back.",
+          "The Mustangs gave themselves more breathing room when Jared Penner found the back of the net, putting Petteri Hyytiäinen’s rebound into the net. At 10:02 of the final frame, Jim Conboy (#27) capped off a two-point night by netting the Mustangs' sixth goal with assists from Hyytiäinen and Daniel Perrier.",
+          "The Mustangs managed to kill a late penalty to secure a 6-3 victory in the first meetup with their crosstown rivals. The teams meet again on December 20th.",
+          "The Mustangs season continues December 11th with their final matchup against Hoorn. The teams tied 3-3 in their first matchup.",
+        ],
+      },
+      // Timer is printed only as "ELA" on the gamesheet; full name not yet known.
+      // Conflicts between gamesheet and BenchApp (BenchApp used for attribution):
+      // - Baradyntsev's goal: BenchApp has it at 11:20 of P2 (31:20, Dudzinski and
+      //   Gushchin assisting); the gamesheet logs it at 40:00 (scorer shown as 17)
+      //   and counts it in P3, giving a 3-3 Mustangs split by period instead of
+      //   4-2. 31:20 / P2 confirmed correct by Jeremie.
+      // - 29:59 Harrington goal: gamesheet scorer cell is blank, assist only #73.
+      // - 41:16 Gasseling goal: gamesheet shows assist #76 (Wilson); BenchApp has
+      //   van Loon and Clarke.
+      // Conboy served both a tripping and an unsportsmanlike minor at 09:00; the
+      // Tigers PP goal at 09:32 falls inside them. Perrier and Flier were penalised
+      // together at 45:44, so Penner's 46:52 goal is 4-on-4, not a power play.
+      scoring: [
+        { period: 1, time: "09:32", team: "them", scorer: "Jon Attwell", assists: ["Jesse Clarke", "Dan Wilson"], strength: "PP", video: "https://www.youtube.com/watch?v=fwnqKFoU7MU" },
+        { period: 2, time: "21:45", team: "us", scorer: "Michal Dudzinski", assists: ["Miska Braun", "Dirk McLaughlin"], strength: "EQ", video: "https://www.youtube.com/watch?v=jNnSYIgz1tM" },
+        { period: 2, time: "29:59", team: "us", scorer: "George Harrington", assists: ["Jeremie Gould", "Dirk McLaughlin"], strength: "EQ", video: "https://www.youtube.com/watch?v=X99LYc39NF4" },
+        { period: 2, time: "31:20", team: "us", scorer: "Sergey Baradyntsev", assists: ["Michal Dudzinski", "Andrey Gushchin"], strength: "EQ", video: "https://www.youtube.com/watch?v=kNeSPro7iFI" },
+        { period: 2, time: "32:46", team: "us", scorer: "George Harrington", assists: ["Jeremie Gould", "Daniel Watts"], strength: "EQ", video: "https://www.youtube.com/watch?v=QdzTZmCmkSM" },
+        { period: 3, time: "41:16", team: "them", scorer: "Mark Gasseling", assists: ["Willem Jan van Loon", "Jesse Clarke"], strength: "EQ", video: "https://www.youtube.com/watch?v=fipN6IBNQOo" },
+        { period: 3, time: "43:39", team: "them", scorer: "Mark Gasseling", assists: [], strength: "EQ", video: "https://www.youtube.com/watch?v=8CeHJ0SDadg" },
+        { period: 3, time: "46:52", team: "us", scorer: "Jared Penner", assists: ["Petteri Hyytiäinen", "Jim Conboy"], strength: "EQ", video: "https://www.youtube.com/watch?v=cejE3kX7svc" },
+        { period: 3, time: "50:02", team: "us", scorer: "Jim Conboy", assists: ["Petteri Hyytiäinen", "Daniel Perrier"], strength: "EQ", video: "https://www.youtube.com/watch?v=APuf7Np7VhU" },
+      ],
+      penalties: [
+        { period: 1, time: "09:00", team: "us", player: "Jim Conboy", code: "TRIP", min: 2 },
+        { period: 1, time: "09:00", team: "us", player: "Jim Conboy", code: "UN-SP", min: 2 },
+        { period: 1, time: "12:53", team: "them", player: "Dan Wilson", code: "UN-SP", min: 2 },
+        { period: 1, time: "12:53", team: "us", player: "Andrey Gushchin", code: "UN-SP", min: 2 },
+        { period: 1, time: "15:00", team: "them", player: "Jon Attwell", code: "TRIP", min: 2 },
+        { period: 3, time: "45:44", team: "them", player: "Jean-Louis Flier", code: "TRIP", min: 2 },
+        { period: 3, time: "45:44", team: "us", player: "Daniel Perrier", code: "UN-SP", min: 2 },
+        { period: 3, time: "58:00", team: "us", player: "Daniel Watts", code: "TRIP", min: 2 },
+      ],
+      periodSummary: [
+        { period: 1, goalsUs: 0, goalsThem: 1 },
+        { period: 2, goalsUs: 4, goalsThem: 0 },
+        { period: 3, goalsUs: 2, goalsThem: 2 },
+      ],
+      shotsOnGoal: [
+        { period: 1, shotsUs: 7, shotsThem: 9 },
+        { period: 2, shotsUs: 15, shotsThem: 7 },
+        { period: 3, shotsUs: 13, shotsThem: 13 },
+      ],
+      lineup: {
+        us: {
+          goalie: "2 Miles Bishop",
+          dressed: [
+            "8 Andrey Gushchin", "9 Petteri Hyytiäinen", "13 Jeroen Valentijn", "17 Jon Garrity",
+            "19 Jared Penner", "21 Michal Dudzinski", "22 George Harrington", "27 Jim Conboy",
+            "46 Daniel Watts", "47 Sergey Baradyntsev", "73 Dirk McLaughlin", "77 Jeremie Gould",
+            "83 Daniel Perrier", "89 Brett Boss", "97 Miska Braun",
+          ],
+        },
+        them: {
+          goalie: "30 Vincent Regis",
+          dressed: [
+            "5 Jon Attwell", "7 Willem Jan van Loon", "9 Xavier Boot", "13 Lambert Baij",
+            "23 Christopher Acker", "25 Martijn de Graaf", "26 Ryan Nacht", "39 Mark Gasseling",
+            "47 Bobby Burns", "48 Jesse Clarke", "55 Jean-Louis Flier", "76 Dan Wilson",
+            "88 Sterre de Ruiter",
+          ],
+        },
+      },
+    },
   },
 };
 
@@ -5502,21 +5587,21 @@ const STANDINGS_DATA = {
     // North is Amsterdam Mustangs plus every opponent on the 2026-2027
     // schedule; South teams supplied directly by Jeremie.
     north: [
-      { team: "Amsterdam Mustangs", gp: 3, w: 1, l: 1, t: 1, gf: 12, ga: 21, gd: "-9", pts: 3 },
+      { team: "Amsterdam Mustangs", gp: 4, w: 2, l: 1, t: 1, gf: 18, ga: 24, gd: "-6", pts: 5 },
       { team: "Warriors Leeuwarden", gp: 2, w: 1, l: 1, t: 0, gf: 10, ga: 7, gd: "+3", pts: 2 },
-      { team: "Frisian Bears 1 Heerenveen", gp: 2, w: 1, l: 1, t: 0, gf: 19, ga: 11, gd: "+8", pts: 2 },
-      { team: "Blue Mountain Cougars Hoorn 1", gp: 3, w: 2, l: 0, t: 1, gf: 15, ga: 9, gd: "+6", pts: 5 },
-      { team: "Amsterdam Tigers 6", gp: 2, w: 0, l: 2, t: 0, gf: 6, ga: 13, gd: "-7", pts: 0 },
+      { team: "Frisian Bears 1 Heerenveen", gp: 3, w: 1, l: 2, t: 0, gf: 22, ga: 15, gd: "+7", pts: 2 },
+      { team: "Blue Mountain Cougars Hoorn 1", gp: 4, w: 3, l: 0, t: 1, gf: 19, ga: 12, gd: "+7", pts: 7 },
+      { team: "Amsterdam Tigers 6", gp: 3, w: 0, l: 3, t: 0, gf: 9, ga: 19, gd: "-10", pts: 0 },
       { team: "Leiden Islanders", gp: 2, w: 1, l: 1, t: 0, gf: 8, ga: 9, gd: "-1", pts: 2 },
     ],
     south: [
-      { team: "Black Sheep Dordrecht", gp: 3, w: 1, l: 2, t: 0, gf: 19, ga: 23, gd: "-4", pts: 2 },
-      { team: "Hijs Hokij Den Haag Bullets", gp: 3, w: 2, l: 1, t: 0, gf: 16, ga: 21, gd: "-5", pts: 4 },
+      { team: "Black Sheep Dordrecht", gp: 4, w: 2, l: 2, t: 0, gf: 24, ga: 26, gd: "-2", pts: 4 },
+      { team: "Hijs Hokij Den Haag Bullets", gp: 4, w: 2, l: 2, t: 0, gf: 19, ga: 26, gd: "-7", pts: 4 },
       { team: "Nijmegen Saints", gp: 3, w: 0, l: 3, t: 0, gf: 7, ga: 32, gd: "-25", pts: 0 },
-      { team: "Smoke Eaters Geleen 2", gp: 3, w: 3, l: 0, t: 0, gf: 32, ga: 2, gd: "+30", pts: 6 },
-      { team: "Red Eagles Den Bosch 2", gp: 4, w: 4, l: 0, t: 0, gf: 37, ga: 5, gd: "+32", pts: 8 },
-      { team: "Eindhoven Kemphanen Recreanten", gp: 2, w: 0, l: 2, t: 0, gf: 5, ga: 11, gd: "-6", pts: 0 },
-      { team: "Nijmegen Devils 2", gp: 2, w: 0, l: 2, t: 0, gf: 0, ga: 22, gd: "-22", pts: 0 },
+      { team: "Smoke Eaters Geleen 2", gp: 4, w: 4, l: 0, t: 0, gf: 37, ga: 5, gd: "+32", pts: 8 },
+      { team: "Red Eagles Den Bosch 2", gp: 5, w: 4, l: 1, t: 0, gf: 40, ga: 10, gd: "+30", pts: 8 },
+      { team: "Eindhoven Kemphanen Recreanten", gp: 3, w: 1, l: 2, t: 0, gf: 23, ga: 13, gd: "+10", pts: 2 },
+      { team: "Nijmegen Devils 2", gp: 3, w: 0, l: 3, t: 0, gf: 2, ga: 40, gd: "-38", pts: 0 },
     ],
   },
 };
@@ -5937,34 +6022,36 @@ const STATS_DATA = {
     // per-game +/- Jeremie supplied for 2026-11-01.
     // 2026-11-07 vs Hoorn (T 3-3): lines updated from BenchApp. +/- for this
     // game added to each player's running total.
+    // 2026-11-21 vs Tigers 6 (W 6-3): skater/goalie lines updated from BenchApp;
+    // +/- for this game added to each player's running total.
     skaters: [
-      { num: 97, name: "Miska Braun", pos: "RW", gp: 2, g: 0, a: 2, pts: 2, pim: 0, plusMinus: -4 },
-      { num: 9, name: "Petteri Hyytiäinen", pos: "C", gp: 1, g: 0, a: 0, pts: 0, pim: 0, plusMinus: -5 },
-      { num: 27, name: "Jim Conboy", pos: "D", gp: 3, g: 0, a: 3, pts: 3, pim: 2, plusMinus: -3 },
+      { num: 97, name: "Miska Braun", pos: "RW", gp: 3, g: 0, a: 3, pts: 3, pim: 0, plusMinus: -4 },
+      { num: 9, name: "Petteri Hyytiäinen", pos: "C", gp: 2, g: 0, a: 2, pts: 2, pim: 0, plusMinus: -4 },
+      { num: 27, name: "Jim Conboy", pos: "D", gp: 4, g: 1, a: 4, pts: 5, pim: 6, plusMinus: 1 },
       { num: 16, name: "Christopher Price", pos: "D", gp: 1, g: 0, a: 0, pts: 0, pim: 0, plusMinus: -5 },
-      { num: 17, name: "Jon Garrity", pos: "D", gp: 3, g: 0, a: 2, pts: 2, pim: 0, plusMinus: -1 },
-      { num: 19, name: "Jared Penner", pos: "RW", gp: 3, g: 1, a: 1, pts: 2, pim: 0, plusMinus: -5 },
+      { num: 17, name: "Jon Garrity", pos: "D", gp: 4, g: 0, a: 2, pts: 2, pim: 0, plusMinus: 1 },
+      { num: 19, name: "Jared Penner", pos: "RW", gp: 4, g: 2, a: 1, pts: 3, pim: 0, plusMinus: -4 },
       { num: 91, name: "George Huber", pos: "LW", gp: 1, g: 1, a: 0, pts: 1, pim: 2, plusMinus: 1 },
-      { num: 46, name: "Daniel Watts", pos: "C", gp: 3, g: 1, a: 2, pts: 3, pim: 0, plusMinus: 1 },
-      { num: 83, name: "Daniel Perrier", pos: "LW", gp: 1, g: 0, a: 0, pts: 0, pim: 4, plusMinus: -1 },
-      { num: 77, name: "Jeremie Gould", pos: "RW", gp: 3, g: 2, a: 2, pts: 4, pim: 0, plusMinus: 0 },
-      { num: 47, name: "Sergey Baradyntsev", pos: "C", gp: 2, g: 0, a: 0, pts: 0, pim: 2, plusMinus: -1 },
-      { num: 8, name: "Andrey Gushchin", pos: "RW", gp: 2, g: 2, a: 1, pts: 3, pim: 2, plusMinus: -5 },
+      { num: 46, name: "Daniel Watts", pos: "C", gp: 4, g: 1, a: 3, pts: 4, pim: 2, plusMinus: 2 },
+      { num: 83, name: "Daniel Perrier", pos: "LW", gp: 2, g: 0, a: 1, pts: 1, pim: 6, plusMinus: 0 },
+      { num: 77, name: "Jeremie Gould", pos: "RW", gp: 4, g: 2, a: 4, pts: 6, pim: 0, plusMinus: 1 },
+      { num: 47, name: "Sergey Baradyntsev", pos: "C", gp: 3, g: 1, a: 0, pts: 1, pim: 2, plusMinus: -1 },
+      { num: 8, name: "Andrey Gushchin", pos: "RW", gp: 3, g: 2, a: 2, pts: 4, pim: 4, plusMinus: -4 },
       { num: 15, name: "Alex Paquin", pos: "LW", gp: 1, g: 0, a: 0, pts: 0, pim: 0, plusMinus: -2 },
       { num: 18, name: "Chris Lesny", pos: "LW", gp: 0, g: 0, a: 0, pts: 0, pim: 0, plusMinus: 0 },
-      { num: 89, name: "Brett Boss", pos: "D", gp: 2, g: 0, a: 2, pts: 2, pim: 0, plusMinus: -1 },
+      { num: 89, name: "Brett Boss", pos: "D", gp: 3, g: 0, a: 2, pts: 2, pim: 0, plusMinus: -2 },
       { num: 29, name: "Nils Klok", pos: "C", gp: 3, g: 1, a: 0, pts: 1, pim: 0, plusMinus: -7 },
-      { num: 13, name: "Jeroen Valentijn", pos: "D", gp: 1, g: 0, a: 0, pts: 0, pim: 0, plusMinus: -4 },
+      { num: 13, name: "Jeroen Valentijn", pos: "D", gp: 2, g: 0, a: 0, pts: 0, pim: 0, plusMinus: -3 },
       { num: 96, name: "Duane Mattos", pos: "LW", gp: 0, g: 0, a: 0, pts: 0, pim: 0, plusMinus: 0 },
       { num: 11, name: "Alexander Samoylov", pos: "RW", gp: 1, g: 0, a: 1, pts: 1, pim: 2, plusMinus: 0 },
-      { num: 22, name: "George Harrington", pos: "LW", gp: 3, g: 3, a: 1, pts: 4, pim: 2, plusMinus: 0 },
-      { num: 73, name: "Dirk McLaughlin", pos: "D", gp: 3, g: 0, a: 2, pts: 2, pim: 0, plusMinus: -4 },
-      { num: 21, name: "Michal Dudzinski", pos: "RW", gp: 3, g: 1, a: 2, pts: 3, pim: 2, plusMinus: -5 },
+      { num: 22, name: "George Harrington", pos: "LW", gp: 4, g: 5, a: 1, pts: 6, pim: 2, plusMinus: 1 },
+      { num: 73, name: "Dirk McLaughlin", pos: "D", gp: 4, g: 0, a: 4, pts: 4, pim: 0, plusMinus: -4 },
+      { num: 21, name: "Michal Dudzinski", pos: "RW", gp: 4, g: 2, a: 3, pts: 5, pim: 2, plusMinus: -3 },
     ],
     goalies: [
       { num: 31, name: "Tori Holmes-Kirk", gp: 2, w: 0, l: 1, t: 1, ga: 20, gaa: "10.00", so: 0 },
       { num: 41, name: "Connor Harrington-Brandt", gp: 0, w: 0, l: 0, t: 0, ga: 0, gaa: "0.00", so: 0 },
-      { num: 2, name: "Miles Bishop", gp: 1, w: 1, l: 0, t: 0, ga: 1, gaa: "1.00", so: 0 },
+      { num: 2, name: "Miles Bishop", gp: 2, w: 2, l: 0, t: 0, ga: 4, gaa: "2.00", so: 0 },
     ],
   },
 };
